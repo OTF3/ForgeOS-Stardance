@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ForgeOS — a robotics-inspired operating system that runs in your browser." />
+  <title>ForgeOS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="graphite">
+  <div id="boot-screen" class="boot-screen" aria-hidden="true">
+    <div class="boot-logo">
+      <div class="boot-mark">F</div>
+      <h1>ForgeOS</h1>
+      <p>Booting workshop environment…</p>
+      <div class="boot-bar"><span></span></div>
+    </div>
+  </div>
+
+  <main id="desktop" class="desktop" aria-label="ForgeOS desktop">
+    <div class="ambient-grid"></div>
+
+    <header class="topbar">
+      <button class="brand-button" id="start-button" aria-label="Open Forge menu">
+        <span class="brand-mark">F</span>
+        <span>ForgeOS</span>
+      </button>
+
+      <div class="topbar-center">
+        <span class="status-pill"><span class="status-dot"></span> SYSTEM ONLINE</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-button" id="theme-cycle" aria-label="Cycle theme" title="Cycle theme">◐</button>
+        <span id="clock" class="clock">--:--</span>
+      </div>
+    </header>
+
+    <section id="start-menu" class="start-menu hidden" aria-label="Forge menu">
+      <div class="start-menu-heading">
+        <span class="brand-mark large">F</span>
+        <div>
+          <strong>ForgeOS</strong>
+          <small>Robotics workstation</small>
+        </div>
+      </div>
+      <div class="start-app-grid">
+        <button data-open="about-window">👋 <span>Welcome</span></button>
+        <button data-open="projects-window">🛠️ <span>Projects</span></button>
+        <button data-open="notes-window">📝 <span>Notes</span></button>
+        <button data-open="terminal-window">⌨️ <span>Terminal</span></button>
+        <button data-open="calculator-window">🧮 <span>Calculator</span></button>
+        <button data-open="settings-window">⚙️ <span>Settings</span></button>
+      </div>
+      <div class="start-footer">Tip: drag a window to the left or right edge to snap it.</div>
+    </section>
+
+    <section class="desktop-icons" aria-label="Desktop apps">
+      <button class="desktop-icon" data-open="about-window">
+        <span class="app-glyph">👋</span><span>Welcome</span>
+      </button>
+      <button class="desktop-icon" data-open="projects-window">
+        <span class="app-glyph">🛠️</span><span>Projects</span>
+      </button>
+      <button class="desktop-icon" data-open="notes-window">
+        <span class="app-glyph">📝</span><span>Notes</span>
+      </button>
+      <button class="desktop-icon" data-open="terminal-window">
+        <span class="app-glyph">⌨️</span><span>Terminal</span>
+      </button>
+      <button class="desktop-icon" data-open="calculator-window">
+        <span class="app-glyph">🧮</span><span>Calculator</span>
+      </button>
+      <button class="desktop-icon" data-open="settings-window">
+        <span class="app-glyph">⚙️</span><span>Settings</span>
+      </button>
+    </section>
+
+    <section class="window active" id="about-window" data-app="Welcome" style="left: 13%; top: 14%; width: min(570px, 78vw);">
+      <div class="window-header">
+        <div class="window-title">
+          <span class="title-icon">F</span>
+          <span>Welcome to ForgeOS</span>
+        </div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content welcome-content">
+        <div class="hero-badge">BROWSER-BASED OS // BUILD 1.0</div>
+        <h2>Build. Test. Iterate.</h2>
+        <p>
+          ForgeOS is a robotics-inspired desktop made entirely with HTML, CSS, and JavaScript.
+          Every app is a real draggable window, and the window manager supports focus, minimize,
+          maximize, taskbar restore, and edge snapping.
+        </p>
+        <div class="feature-row">
+          <article><strong>6</strong><span>Built-in apps</span></article>
+          <article><strong>∞</strong><span>Saved notes</span></article>
+          <article><strong>3</strong><span>Visual themes</span></article>
+        </div>
+        <div class="tip-card">
+          <span>⚡</span>
+          <div><strong>Try this:</strong> open Notes and Terminal together, then drag one to a screen edge.</div>
+        </div>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <section class="window hidden-window" id="projects-window" data-app="Projects" style="left: 27%; top: 21%; width: min(650px, 80vw);">
+      <div class="window-header">
+        <div class="window-title"><span class="title-icon">🛠</span><span>Project Bay</span></div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="section-kicker">ACTIVE BUILDS</div>
+        <div class="project-list">
+          <article class="project-card">
+            <div class="project-number">01</div>
+            <div>
+              <h3>Robot Drivebase</h3>
+              <p>Compact six-wheel drivetrain concept focused on reliability and easy service.</p>
+            </div>
+            <span class="tag">MECH</span>
+          </article>
+          <article class="project-card">
+            <div class="project-number">02</div>
+            <div>
+              <h3>Gear Ratio Tool</h3>
+              <p>A quick calculator concept for comparing motor speed, torque, and output RPM.</p>
+            </div>
+            <span class="tag">WEB</span>
+          </article>
+          <article class="project-card">
+            <div class="project-number">03</div>
+            <div>
+              <h3>Autonomous Planner</h3>
+              <p>Grid-based planning interface for sketching robot paths before testing code.</p>
+            </div>
+            <span class="tag">CODE</span>
+          </article>
+        </div>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <section class="window hidden-window" id="notes-window" data-app="Notes" style="left: 18%; top: 26%; width: min(520px, 78vw);">
+      <div class="window-header">
+        <div class="window-title"><span class="title-icon">📝</span><span>Workbench Notes</span></div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content notes-content">
+        <div class="notes-toolbar">
+          <span id="save-status">Saved locally</span>
+          <button id="clear-notes">Clear</button>
+        </div>
+        <textarea id="notes-area" spellcheck="true" placeholder="Write a build idea, test result, or reminder…"></textarea>
+        <p class="microcopy">Notes are stored in your browser with localStorage.</p>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <section class="window hidden-window terminal-window" id="terminal-window" data-app="Terminal" style="left: 34%; top: 18%; width: min(620px, 80vw);">
+      <div class="window-header">
+        <div class="window-title"><span class="title-icon">⌨</span><span>Forge Terminal</span></div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content terminal-content">
+        <div id="terminal-output" class="terminal-output" aria-live="polite">
+          <div>Forge Terminal v1.0</div>
+          <div>Type <span class="terminal-accent">help</span> to see available commands.</div>
+        </div>
+        <form id="terminal-form" class="terminal-line">
+          <span class="prompt">forge@web:~$</span>
+          <input id="terminal-input" autocomplete="off" aria-label="Terminal command" />
+        </form>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <section class="window hidden-window" id="calculator-window" data-app="Calculator" style="left: 48%; top: 23%; width: min(360px, 75vw);">
+      <div class="window-header">
+        <div class="window-title"><span class="title-icon">🧮</span><span>Calculator</span></div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content calculator-content">
+        <input id="calc-display" class="calc-display" value="0" readonly aria-label="Calculator display" />
+        <div class="calc-grid">
+          <button data-calc="clear" class="calc-wide">AC</button>
+          <button data-calc="back">⌫</button>
+          <button data-calc="/">÷</button>
+          <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
+          <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
+          <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
+          <button data-calc="0" class="calc-wide">0</button><button data-calc=".">.</button><button data-calc="=" class="calc-equals">=</button>
+        </div>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <section class="window hidden-window" id="settings-window" data-app="Settings" style="left: 40%; top: 14%; width: min(500px, 78vw);">
+      <div class="window-header">
+        <div class="window-title"><span class="title-icon">⚙</span><span>System Settings</span></div>
+        <div class="window-actions">
+          <button class="minimize" aria-label="Minimize">—</button>
+          <button class="maximize" aria-label="Maximize">□</button>
+          <button class="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-content settings-content">
+        <div class="section-kicker">DESKTOP THEME</div>
+        <div class="theme-options">
+          <button class="theme-card" data-theme-value="graphite">
+            <span class="theme-preview graphite-preview"></span>
+            <span><strong>Graphite</strong><small>Dark workshop</small></span>
+          </button>
+          <button class="theme-card" data-theme-value="plasma">
+            <span class="theme-preview plasma-preview"></span>
+            <span><strong>Plasma</strong><small>Electric violet</small></span>
+          </button>
+          <button class="theme-card" data-theme-value="ice">
+            <span class="theme-preview ice-preview"></span>
+            <span><strong>Ice</strong><small>Cool engineering</small></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div><strong>Desktop grid</strong><small>Show the engineering grid texture.</small></div>
+          <label class="switch">
+            <input id="grid-toggle" type="checkbox" checked />
+            <span></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Reset window layout</strong><small>Move apps back to their default positions.</small></div>
+          <button id="reset-layout" class="secondary-button">Reset</button>
+        </div>
+      </div>
+      <div class="resize-handle" title="Resize"></div>
+    </section>
+
+    <footer class="taskbar" id="taskbar">
+      <button class="task-home" id="task-home" aria-label="Open Forge menu"><span class="brand-mark">F</span></button>
+      <div class="task-divider"></div>
+      <div id="task-items" class="task-items"></div>
+      <div class="task-spacer"></div>
+      <span class="task-status">WEB // LOCAL</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
